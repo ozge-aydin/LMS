@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+      - "5005:5005"  # debug port host'a açıldı
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./:/app               # proje kökünü container'a bağla (kaynak + target vs)
+      - ~/.m2:/root/.m2      # host maven cache (hızlı dependency)
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lms
+      SPRING_DATASOURCE_USERNAME: lms_user
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379

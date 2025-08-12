@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lms
+    username: lms_user
+    password: password
+    driverClassName: org.postgresql.Driver
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        show_sql: false
+        use_sql_comments: true
+        format_sql: true
+        jdbc.lob.non_contextual_creation: true
+  liquibase:
+    change-log: classpath:db/changelog-master.xml
+  cache:
+    type: redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+springdoc:
+  swagger-ui:
+    enabled: true            # Swagger UI aktif/pasif yapmak için
+    path: /swagger-ui.html   # Swagger UI erişim yolu (opsiyonel)
+  api-docs:
+    enabled: true            # OpenAPI JSON dokümanı aktif/pasif
+    path: /v3/api-docs       # OpenAPI JSON erişim yolu (opsiyonel)
+jwt:
+  secret: your-very-secret-key

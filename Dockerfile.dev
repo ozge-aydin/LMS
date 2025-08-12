@@ -1,0 +1,16 @@
+FROM eclipse-temurin:21-jdk-alpine
+
+WORKDIR /app
+
+# Maven kur
+RUN apk add --no-cache maven
+
+# Sadece pom'u kopyala ve bağımlılıkları indir (cache için)
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+EXPOSE 8080
+EXPOSE 5005
+
+# Konteyner içinde uygulamayı mvn ile çalıştıracağız
+CMD ["mvn","-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005","spring-boot:run"]
